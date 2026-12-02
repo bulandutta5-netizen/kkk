@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAME AURA — Your Ultimate Gaming Destination</title>
+
+  <!-- Google Fonts: Space Grotesk (Display) + Inter (Body) with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET
+    ========================================================================= */
+    :root {
+      --bg-primary: #060608;
+      --bg-surface: #0F0F13;
+      --bg-elevated: #15151B;
+      --bg-glass: rgba(15, 15, 19, 0.72);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #0096FF;
+      --accent-light: #38B6FF;
+      --accent-glow: rgba(0, 150, 255, 0.35);
+      --accent-soft: rgba(0, 150, 255, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 1200px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    main {
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Architectural Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.85), transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.85), transparent 85%);
+    }
+
+    /* Ambient Electric-Blue Aura Orbs */
+    .aura-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .aura-orb--1 {
+      width: min(520px, 90vw);
+      height: min(520px, 90vw);
+      top: -140px;
+      left: -120px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+
+    .aura-orb--2 {
+      width: min(460px, 85vw);
+      height: min(460px, 85vw);
+      bottom: 10%;
+      right: -140px;
+      background: radial-gradient(circle, #0055FF, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 44px;
+      min-width: 0;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4.8vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 560px;
+      font-size: 0.98rem;
+    }
+
+    /* Reusable Glass Surface & Buttons */
+    .glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0066CC);
+      color: #FFFFFF;
+      box-shadow: 0 8px 28px rgba(0, 150, 255, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(0, 150, 255, 0.48);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.84rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       2. FLOATING GLASS NAVBAR
+    ========================================================================= */
+    .navbar-wrap {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 14px;
+      max-width: 100%;
+    }
+
+    .navbar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mobile Slide-Down Drawer */
+    .mobile-drawer {
+      max-width: var(--max-w);
+      margin: 10px auto 0;
+      border-radius: var(--radius-lg);
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+
+    .mobile-drawer.open {
+      max-height: 420px;
+      opacity: 1;
+      padding: 18px 20px 22px;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 8px 4px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       3. EDITORIAL HERO SECTION
+    ========================================================================= */
+    .hero {
+      padding-top: 112px;
+      padding-bottom: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 56px;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 150, 255, 0.28);
+      color: var(--accent-light);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .tagline-pill span {
+      overflow-wrap: break-word;
+    }
+
+    /* CRITICAL MOBILE-SAFE HERO HEADLINE */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 6vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      word-break: normal;
+      overflow-wrap: break-word;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .hero-headline .accent-gradient {
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--accent-light) 55%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subcopy {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .hero-ctas .btn {
+      padding: 18px 36px;
+      min-height: 60px;
+      font-size: clamp(1.02rem, 2.2vw, 1.125rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      flex: 0 1 auto;
+      min-width: min(260px, 100%);
+    }
+
+    .hero-ctas .btn-primary {
+      box-shadow: 0 10px 34px rgba(0, 150, 255, 0.42), 0 0 0 1px rgba(56, 182, 255, 0.35);
+    }
+
+    .hero-ctas .btn-primary:hover {
+      box-shadow: 0 14px 42px rgba(0, 150, 255, 0.58), 0 0 0 1px rgba(56, 182, 255, 0.55);
+    }
+
+    .hero-ctas .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Hero Floating Glass Showcase Card */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      min-width: 0;
+    }
+
+    .hero-card-media {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      background: linear-gradient(135deg, #0D1321, #060608);
+      overflow: hidden;
+    }
+
+    .hero-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      transition: transform 0.7s ease;
+    }
+
+    .hero-card:hover .hero-card-media img {
+      transform: scale(1.04);
+    }
+
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.94) 8%, rgba(6, 6, 8, 0.25) 60%, transparent 100%);
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 10px #22C55E;
+    }
+
+    .hero-card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .spec-item {
+      min-width: 0;
+    }
+
+    .spec-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Infinite Kinetic Marquee Ticker */
+    .marquee-strip {
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(15, 15, 19, 0.65);
+      overflow: hidden;
+      padding: 14px 0;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .marquee-sep {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       4. HARDWARE BENTO GRID (SPOTLIGHT GLOW)
+    ========================================================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    /* Mouse-tracking electric-blue spotlight border glow */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 150, 255, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(0, 150, 255, 0.42);
+      transform: translateY(-3px);
+    }
+
+    .bento-media {
+      position: relative;
+      height: 210px;
+      background: linear-gradient(135deg, #111522, #09090D);
+      overflow: hidden;
+    }
+
+    .bento-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.78;
+      transition: transform 0.6s ease;
+    }
+
+    .bento-card:hover .bento-media img {
+      transform: scale(1.05);
+    }
+
+    .bento-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-surface) 4%, rgba(15, 15, 19, 0.25) 65%, transparent 100%);
+    }
+
+    .bento-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(6, 6, 8, 0.75);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-light);
+      z-index: 3;
+    }
+
+    .bento-body {
+      padding: 20px 22px 24px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .bento-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .bento-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       5. GAMES & CATEGORIES LIBRARY
+    ========================================================================= */
+    .library-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 150, 255, 0.16);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(0, 150, 255, 0.32);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .game-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 150, 255, 0.38);
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .game-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+
+    .game-platform {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .game-players {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    /* =========================================================================
+       6. HOURLY PRICING & PACKAGES
+    ========================================================================= */
+    .pricing-toggle-wrap {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 36px;
+    }
+
+    .toggle-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(0, 150, 255, 0.35);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .price-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(0, 150, 255, 0.09) 0%, var(--bg-surface) 100%);
+      border-color: rgba(0, 150, 255, 0.45);
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .price-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: -4px;
+      min-height: 24px;
+    }
+
+    .price-card-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 150, 255, 0.35);
+    }
+
+    .price-tier {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .price-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: -10px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .price-features svg {
+      color: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. MULTIPLAYER & GROUP GAMING
+    ========================================================================= */
+    .group-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .group-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      aspect-ratio: 16 / 11;
+    }
+
+    .group-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+    }
+
+    .group-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.88) 0%, transparent 65%);
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+    }
+
+    .group-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .group-feature {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .group-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 150, 255, 0.25);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .group-feature h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .group-feature p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       8. GAMING SETUP GALLERY & LIGHTBOX
+    ========================================================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease, opacity 0.35s ease;
+      opacity: 0.85;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.92), transparent);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: #060608;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .lightbox-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       9. INTERACTIVE VIP SESSION PASS & WHATSAPP BOOKING BUILDER
+    ========================================================================= */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .builder-form {
+      padding: 26px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Live Glassmorphic VIP Pass Preview */
+    .vip-pass {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      background: linear-gradient(145deg, rgba(0, 150, 255, 0.14) 0%, rgba(15, 15, 19, 0.94) 55%, rgba(6, 6, 8, 0.98) 100%);
+      border: 1px solid rgba(0, 150, 255, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .vip-pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .vip-pass-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .vip-pass-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .vip-pass-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .pass-item {
+      min-width: 0;
+    }
+
+    .pass-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .pass-value {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 3px;
+      overflow-wrap: break-word;
+    }
+
+    .vip-pass-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pass-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       10. LOCATION, CONTACT & FOOTER
+    ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-card h3 svg {
+      color: var(--accent-light);
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-wrap: break-word;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 36px 0 96px;
+      background: rgba(6, 6, 8, 0.9);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Non-Overlapping Floating WhatsApp Pill */
+    .floating-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 15, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      border-color: #22C55E;
+    }
+
+    /* =========================================================================
+       11. RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+    ========================================================================= */
+    @media (min-width: 768px) {
+      .container { padding: 0 28px; }
+      section { padding: 104px 0; }
+      .navbar { height: 66px; padding: 0 24px; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .group-cards { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-row { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(3, 1fr); }
+      .library-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      footer { padding: 40px 0 48px; }
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .nav-cta-desktop { display: inline-flex; }
+      .menu-toggle { display: none; }
+      .mobile-drawer { display: none; }
+
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 48px;
+      }
+
+      /* Asymmetric Bento Layout on Desktop */
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .bento-card:nth-child(1) { grid-column: span 7; }
+      .bento-card:nth-child(2) { grid-column: span 5; }
+      .bento-card:nth-child(3) { grid-column: span 5; }
+      .bento-card:nth-child(4) { grid-column: span 7; }
+
+      .group-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 40px;
+      }
+
+      .builder-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Architectural Grid & Ambient Aura Orbs -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aura-orb aura-orb--1" aria-hidden="true"></div>
+  <div class="aura-orb aura-orb--2" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. FLOATING GLASS NAVBAR
+  ========================================================================= -->
+  <header class="navbar-wrap">
+    <nav class="navbar glass" aria-label="Main Navigation">
+      <a href="#hero" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">GAME AURA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#consoles">Consoles</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#multiplayer">Multiplayer</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-primary btn-sm nav-cta-desktop">Reserve Station</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div class="mobile-drawer glass" id="mobileDrawer">
+      <ul class="mobile-drawer-links">
+        <li><a href="#consoles">Consoles</a></li>
+        <li><a href="#games">Games Library</a></li>
+        <li><a href="#pricing">Pricing &amp; Packages</a></li>
+        <li><a href="#multiplayer">Multiplayer &amp; Groups</a></li>
+        <li><a href="#gallery">Lounge Gallery</a></li>
+        <li><a href="#contact">Location &amp; Hours</a></li>
+      </ul>
+      <a href="#booking" class="btn btn-primary" style="width: 100%;">Reserve Your Station</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         2. EDITORIAL HERO SECTION
+    ========================================================================= -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="tagline-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Your Ultimate Gaming Destination.</span>
+            </div>
+
+            <h1 class="hero-headline">
+              ENTER THE GAME.<br />
+              <span class="accent-gradient">OWN THE EXPERIENCE.</span>
+            </h1>
+
+            <p class="hero-subcopy">
+              Step into a matte-black console sanctuary crafted for pure immersion and social play. PlayStation 5, Xbox Series X, PlayStation 4, and curated Retro setups—elevated with lounge comfort and zero distractions.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#booking" class="btn btn-primary">
+                <span>Reserve Your Station</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="#consoles" class="btn btn-secondary">Explore The Lounge</a>
+            </div>
+          </div>
+
+          <!-- Floating Glass Hardware Highlight Card -->
+          <div class="hero-card">
+            <div class="hero-card-media">
+              <img
+                src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1000&q=80"
+                alt="GAME AURA Luxury Gaming Lounge Setup"
+                onerror="this.style.display='none'"
+              />
+              <div class="hero-card-overlay"></div>
+              <div class="hero-card-badge glass">
+                <span class="live-dot"></span>
+                <span>Lounge Open</span>
+              </div>
+            </div>
+            <div class="hero-card-body">
+              <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 12px;">
+                Next-Gen &amp; Retro Suites
+              </div>
+              <div class="hero-specs">
+                <div class="spec-item">
+                  <div class="spec-label">Visuals</div>
+                  <div class="spec-val">4K HDR</div>
+                </div>
+                <div class="spec-item">
+                  <div class="spec-label">Platforms</div>
+                  <div class="spec-val">4 Eras</div>
+                </div>
+                <div class="spec-item">
+                  <div class="spec-label">Play Mode</div>
+                  <div class="spec-val">Solo &amp; Squad</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Kinetic Marquee Ticker -->
+      <div class="marquee-strip" aria-label="Featured Platforms">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">PLAYSTATION 5 <span class="marquee-sep"></span></span>
+            <span class="marquee-item">XBOX SERIES X <span class="marquee-sep"></span></span>
+            <span class="marquee-item">PLAYSTATION 4 <span class="marquee-sep"></span></span>
+            <span class="marquee-item">RETRO GAMING <span class="marquee-sep"></span></span>
+            <span class="marquee-item">COUCH CO-OP <span class="marquee-sep"></span></span>
+            <span class="marquee-item">PRIVATE SQUAD NIGHTS <span class="marquee-sep"></span></span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item">PLAYSTATION 5 <span class="marquee-sep"></span></span>
+            <span class="marquee-item">XBOX SERIES X <span class="marquee-sep"></span></span>
+            <span class="marquee-item">PLAYSTATION 4 <span class="marquee-sep"></span></span>
+            <span class="marquee-item">RETRO GAMING <span class="marquee-sep"></span></span>
+            <span class="marquee-item">COUCH CO-OP <span class="marquee-sep"></span></span>
+            <span class="marquee-item">PRIVATE SQUAD NIGHTS <span class="marquee-sep"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. HARDWARE BENTO GRID
+    ========================================================================= -->
+    <section id="consoles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 // Hardware Zones</span>
+          <h2 class="section-title">Curated Console Suites.</h2>
+          <p class="section-desc">
+            Every station at GAME AURA is tuned for crisp visuals, responsive controls, and deep lounge comfort—across modern flagships and timeless classics.
+          </p>
+        </div>
+
+        <div class="bento-grid" id="bentoGrid">
+          <!-- PlayStation 5 -->
+          <article class="bento-card reveal">
+            <div class="bento-media">
+              <span class="bento-tag">Flagship Zone</span>
+              <img
+                src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=80"
+                alt="PlayStation 5 Lounge Station"
+                onerror="this.style.display='none'"
+              />
+              <div class="bento-media-overlay"></div>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">PlayStation 5</h3>
+              <p class="bento-desc">
+                Ultra-fast SSD loading, DualSense haptic immersion, and crisp 4K high-refresh displays built for solo epics and head-to-head rivalries.
+              </p>
+              <div class="bento-specs">
+                <span class="chip">4K 120Hz Ready</span>
+                <span class="chip">DualSense Haptics</span>
+                <span class="chip">1–4 Players</span>
+              </div>
+              <button class="btn btn-secondary btn-sm select-console-btn" data-console="PlayStation 5">
+                Select for Session &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Xbox Series X -->
+          <article class="bento-card reveal">
+            <div class="bento-media">
+              <span class="bento-tag">Powerhouse</span>
+              <img
+                src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80"
+                alt="Xbox Series X Lounge Station"
+                onerror="this.style.display='none'"
+              />
+              <div class="bento-media-overlay"></div>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Xbox Series X</h3>
+              <p class="bento-desc">
+                Raw next-gen fidelity with Quick Resume and a massive rotating library of competitive shooters, racers, and co-op favourites.
+              </p>
+              <div class="bento-specs">
+                <span class="chip">True 4K Gaming</span>
+                <span class="chip">Low-Latency</span>
+                <span class="chip">1–4 Players</span>
+              </div>
+              <button class="btn btn-secondary btn-sm select-console-btn" data-console="Xbox Series X">
+                Select for Session &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- PlayStation 4 -->
+          <article class="bento-card reveal">
+            <div class="bento-media">
+              <span class="bento-tag">Classic Modern</span>
+              <img
+                src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=80"
+                alt="PlayStation 4 Lounge Station"
+                onerror="this.style.display='none'"
+              />
+              <div class="bento-media-overlay"></div>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">PlayStation 4</h3>
+              <p class="bento-desc">
+                Reliable fan-favourite setups packed with beloved story campaigns, local sports matches, and casual couch sessions.
+              </p>
+              <div class="bento-specs">
+                <span class="chip">Full HD</span>
+                <span class="chip">DualShock 4</span>
+                <span class="chip">1–4 Players</span>
+              </div>
+              <button class="btn btn-secondary btn-sm select-console-btn" data-console="PlayStation 4">
+                Select for Session &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Retro Gaming -->
+          <article class="bento-card reveal">
+            <div class="bento-media">
+              <span class="bento-tag">Nostalgia Lounge</span>
+              <img
+                src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80"
+                alt="Retro Gaming Corner"
+                onerror="this.style.display='none'"
+              />
+              <div class="bento-media-overlay"></div>
+            </div>
+            <div class="bento-body">
+              <h3 class="bento-title">Retro Gaming</h3>
+              <p class="bento-desc">
+                Relive the golden era of arcade brawlers, 16-bit platformers, and timeless split-screen legends in a sleek modern setting.
+              </p>
+              <div class="bento-specs">
+                <span class="chip">Arcade Classics</span>
+                <span class="chip">2P Co-Op</span>
+                <span class="chip">Curated Library</span>
+              </div>
+              <button class="btn btn-secondary btn-sm select-console-btn" data-console="Retro Gaming">
+                Select for Session &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. GAMES & CATEGORIES LIBRARY
+    ========================================================================= -->
+    <section id="games">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 // Game Library</span>
+          <h2 class="section-title">Available Games &amp; Genres.</h2>
+          <p class="section-desc">
+            Browse by category or search below. Replace the editable placeholders in the configuration block with your exact in-lounge library.
+          </p>
+        </div>
+
+        <div class="library-controls reveal">
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Game Categories">
+            <!-- Populated dynamically from GAME_AURA_CONFIG -->
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="gameSearch" class="search-input" placeholder="Search game placeholders..." aria-label="Search games" />
+          </div>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <!-- Populated dynamically from GAME_AURA_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. HOURLY PRICING & GAMING PACKAGES
+    ========================================================================= -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 // Rates &amp; Packages</span>
+          <h2 class="section-title">Transparent Lounge Tiers.</h2>
+          <p class="section-desc">
+            Switch between flexible hourly sessions and curated value packages. All rates below are clean editable placeholders.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="pricing-toggle-wrap" role="tablist" aria-label="Pricing Mode">
+            <button class="toggle-btn active" id="toggleHourly" data-mode="hourly">Hourly Rates</button>
+            <button class="toggle-btn" id="togglePackages" data-mode="packages">Gaming Packages</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid">
+          <!-- Populated dynamically from GAME_AURA_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. MULTIPLAYER & GROUP GAMING
+    ========================================================================= -->
+    <section id="multiplayer">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 // Social &amp; Squad Play</span>
+          <h2 class="section-title">Multiplayer &amp; Group Gaming.</h2>
+          <p class="section-desc">
+            Designed for loud victories and unforgettable nights with friends—from 4-player couch rivalries to full-lounge private bookings.
+          </p>
+        </div>
+
+        <div class="group-grid">
+          <div class="group-visual reveal">
+            <img
+              src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80"
+              alt="Group Gaming & Esports Atmosphere"
+              onerror="this.style.display='none'"
+            />
+            <div class="group-visual-overlay">
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 4px;">Squad Ready</div>
+                <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;">
+                  Bring Your Crew. Own The Lounge.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-cards">
+            <div class="group-feature reveal">
+              <div class="group-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div>
+                <h3>Couch Co-Op</h3>
+                <p>Side-by-side 2 to 4 player split-screen and local multiplayer setups with plush lounge seating.</p>
+              </div>
+            </div>
+
+            <div class="group-feature reveal">
+              <div class="group-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div>
+                <h3>Squad Battles</h3>
+                <p>Book adjacent stations for seamless team comms, competitive brackets, and friendly wagers.</p>
+              </div>
+            </div>
+
+            <div class="group-feature reveal">
+              <div class="group-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <div>
+                <h3>Private Party Bookings</h3>
+                <p>Reserve dedicated zones for birthdays, corporate mixers, and private weekend gaming marathons.</p>
+              </div>
+            </div>
+
+            <div class="group-feature reveal">
+              <div class="group-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div>
+                <h3>Tournament Nights</h3>
+                <p>Community knockouts and leaderboard nights—enquire via WhatsApp for upcoming event schedules.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. GAMING SETUP GALLERY
+    ========================================================================= -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 // Atmosphere</span>
+          <h2 class="section-title">Inside GAME AURA.</h2>
+          <p class="section-desc">
+            Tap any photo to expand. Replace these curated gallery placeholders with your actual lounge photography anytime.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated dynamically from GAME_AURA_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. INTERACTIVE VIP SESSION PASS & WHATSAPP BOOKING BUILDER
+    ========================================================================= -->
+    <section id="booking">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 // Instant Booking</span>
+          <h2 class="section-title">Build Your VIP Session Pass.</h2>
+          <p class="section-desc">
+            Customize your session below and send a pre-filled booking enquiry directly to our WhatsApp desk in one tap.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Form Controls -->
+          <form class="builder-form reveal" id="bookingForm" onsubmit="return false;">
+            <div class="form-row">
+              <div class="field">
+                <label for="inputConsole">Console / Zone</label>
+                <select id="inputConsole">
+                  <option value="PlayStation 5">PlayStation 5</option>
+                  <option value="Xbox Series X">Xbox Series X</option>
+                  <option value="PlayStation 4">PlayStation 4</option>
+                  <option value="Retro Gaming">Retro Gaming</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="inputPlayers">Players</label>
+                <select id="inputPlayers">
+                  <option value="1 Player (Solo)">1 Player (Solo)</option>
+                  <option value="2 Players (Duo)">2 Players (Duo)</option>
+                  <option value="3–4 Players (Squad)">3–4 Players (Squad)</option>
+                  <option value="5+ Players (Group / Party)">5+ Players (Group / Party)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inputPackage">Duration / Package</label>
+                <select id="inputPackage">
+                  <option value="1 Hour Session — [₹ / Price Placeholder]">1 Hour Session — [₹ / Price Placeholder]</option>
+                  <option value="2 Hours Session — [₹ / Price Placeholder]">2 Hours Session — [₹ / Price Placeholder]</option>
+                  <option value="Squad Pack — [₹ / Price Placeholder]">Squad Pack — [₹ / Price Placeholder]</option>
+                  <option value="Day Pass / Private Event — [₹ / Price Placeholder]">Day Pass / Private Event — [₹ / Price Placeholder]</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="inputDateTime">Preferred Date &amp; Time</label>
+                <input type="text" id="inputDateTime" placeholder="e.g., Today, 7:00 PM" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputName">Your Name</label>
+              <input type="text" id="inputName" placeholder="Enter your name" />
+            </div>
+          </form>
+
+          <!-- Live Glassmorphic VIP Pass Preview -->
+          <div class="vip-pass reveal" aria-live="polite">
+            <div class="vip-pass-header">
+              <div>
+                <div class="vip-pass-title">GAME AURA</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.12em;">VIP SESSION PASS</div>
+              </div>
+              <span class="vip-pass-tag">LIVE PREVIEW</span>
+            </div>
+
+            <div class="vip-pass-details">
+              <div class="pass-item">
+                <div class="pass-label">Guest Name</div>
+                <div class="pass-value" id="passName">Guest Player</div>
+              </div>
+              <div class="pass-item">
+                <div class="pass-label">Console Zone</div>
+                <div class="pass-value" id="passConsole">PlayStation 5</div>
+              </div>
+              <div class="pass-item">
+                <div class="pass-label">Players</div>
+                <div class="pass-value" id="passPlayers">1 Player (Solo)</div>
+              </div>
+              <div class="pass-item">
+                <div class="pass-label">Preferred Slot</div>
+                <div class="pass-value" id="passDateTime">Flexible / Walk-in</div>
+              </div>
+              <div class="pass-item" style="grid-column: span 2;">
+                <div class="pass-label">Selected Tier</div>
+                <div class="pass-value" id="passPackage">1 Hour Session — [₹ / Price Placeholder]</div>
+              </div>
+            </div>
+
+            <div class="vip-pass-footer">
+              <button type="button" id="whatsappBookBtn" class="btn btn-primary" style="width: 100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Book via WhatsApp</span>
+              </button>
+              <div class="pass-note">
+                Opens WhatsApp with your custom pass details pre-filled. No payment required online.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. LOCATION, CONTACT & OPENING HOURS
+    ========================================================================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 // Visit Us</span>
+          <h2 class="section-title">Location, Contact &amp; Hours.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Lounge Address
+            </h3>
+            <p id="contactAddress">[Street Address, Landmark, City, PIN]</p>
+          </div>
+
+          <div class="contact-card reveal">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Contact Desk
+            </h3>
+            <p id="contactPhone">[+91 XXXXX XXXXX]</p>
+            <p id="contactEmail">[contact@gameaura-placeholder.com]</p>
+          </div>
+
+          <div class="contact-card reveal">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Opening Hours
+            </h3>
+            <p id="contactHours">[Mon – Fri: Opening Hours Placeholder]</p>
+            <p id="contactWeekendHours">[Sat – Sun: Opening Hours Placeholder]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">GAME AURA</span>
+      </div>
+      <div class="footer-copy">
+        Your Ultimate Gaming Destination. &copy; <span id="yearNow"></span> GAME AURA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-Overlapping Floating WhatsApp Pill -->
+  <a href="#booking" class="floating-wa" aria-label="Book on WhatsApp">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span>WHATSAPP</span>
+  </a>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Expanded Lounge View" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-family: var(--font-display); font-weight: 600;"></span>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
+  ========================================================================= -->
+  <script>
+    /**
+     * CENTRALIZED EDITABLE CONFIGURATION
+     * Replace all bracketed placeholders below with your real GAME AURA details.
+     */
+    const GAME_AURA_CONFIG = {
+      whatsappNumber: "91XXXXXXXXXX", // Replace with country code + number (no '+' or spaces)
+      address: "[Street Address, Landmark, City, PIN]",
+      phone: "[+91 XXXXX XXXXX]",
+      email: "[contact@gameaura-placeholder.com]",
+      weekdayHours: "[Mon – Fri: Opening Hours Placeholder]",
+      weekendHours: "[Sat – Sun: Opening Hours Placeholder]",
+
+      categories: ["All", "Action", "Sports", "Racing", "Co-Op", "Retro"],
+
+      games: [
+        { title: "[Game Title Placeholder 01]", category: "Action", platform: "PS5 / Xbox", players: "1–2 Players" },
+        { title: "[Game Title Placeholder 02]", category: "Sports", platform: "PS5 / PS4", players: "1–4 Players" },
+        { title: "[Game Title Placeholder 03]", category: "Racing", platform: "Xbox Series X", players: "1–2 Players" },
+        { title: "[Game Title Placeholder 04]", category: "Co-Op", platform: "PS5 / Xbox", players: "2–4 Players" },
+        { title: "[Game Title Placeholder 05]", category: "Retro", platform: "Retro Lounge", players: "1–2 Players" },
+        { title: "[Game Title Placeholder 06]", category: "Action", platform: "PS5", players: "1 Player" },
+        { title: "[Game Title Placeholder 07]", category: "Sports", platform: "PS5 / Xbox", players: "1–4 Players" },
+        { title: "[Game Title Placeholder 08]", category: "Retro", platform: "Retro Lounge", players: "2 Players" }
+      ],
+
+      pricing: {
+        hourly: [
+          {
+            tier: "Solo Session",
+            price: "[₹ / Price Placeholder]",
+            sub: "Per Hour • 1 Player",
+            featured: false,
+            packageLabel: "1 Hour Session — [₹ / Price Placeholder]",
+            features: ["Choice of PS5, Xbox Series X, PS4 or Retro", "4K HDR Lounge Display", "High-Comfort Seating"]
+          },
+          {
+            tier: "Duo / Squad Hourly",
+            price: "[₹ / Price Placeholder]",
+            sub: "Per Hour • 2–4 Players",
+            featured: true,
+            badge: "Most Popular",
+            packageLabel: "2 Hours Session — [₹ / Price Placeholder]",
+            features: ["Extra Wireless Controllers Included", "Split-Screen & Local Co-Op Ready", "Priority Station Allocation"]
+          },
+          {
+            tier: "Retro Lounge Hour",
+            price: "[₹ / Price Placeholder]",
+            sub: "Per Hour • 1–2 Players",
+            featured: false,
+            packageLabel: "1 Hour Session — [₹ / Price Placeholder]",
+            features: ["Curated Arcade & Classic Library", "2-Player Nostalgia Setup", "Walk-in Friendly"]
+          }
+        ],
+        packages: [
+          {
+            tier: "3-Hour Marathon",
+            price: "[₹ / Price Placeholder]",
+            sub: "Extended Solo or Duo Pass",
+            featured: false,
+            packageLabel: "Squad Pack — [₹ / Price Placeholder]",
+            features: ["3 Consecutive Hours of Play", "Switch Titles Anytime", "Complimentary Lounge Perk Placeholder"]
+          },
+          {
+            tier: "Squad Night Pack",
+            price: "[₹ / Price Placeholder]",
+            sub: "Up to 4 Players • Group Value",
+            featured: true,
+            badge: "Best Value",
+            packageLabel: "Squad Pack — [₹ / Price Placeholder]",
+            features: ["Dedicated Multi-Controller Suite", "Ideal for Co-Op & Rivalries", "Flexible Evening Slots"]
+          },
+          {
+            tier: "Private Event / Day Pass",
+            price: "[₹ / Price Placeholder]",
+            sub: "Custom Group Booking",
+            featured: false,
+            packageLabel: "Day Pass / Private Event — [₹ / Price Placeholder]",
+            features: ["Multiple Stations Reserved Together", "Custom Tournament Setup", "Dedicated Host Support"]
+          }
+        ]
+      },
+
+      gallery: [
+        {
+          src: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80",
+          caption: "Ambient Next-Gen Console Bay"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+          caption: "Minimalist Dark Lounge Lighting"
+        },
+        {
+          src: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80",
+          caption: "Multiplayer & Squad Arena"
+        }
+      ]
+    };
+
+    (function initGameAura() {
+      // 1. Populate Footer Year & Contact Placeholders
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      document.getElementById("contactAddress").textContent = GAME_AURA_CONFIG.address;
+      document.getElementById("contactPhone").textContent = GAME_AURA_CONFIG.phone;
+      document.getElementById("contactEmail").textContent = GAME_AURA_CONFIG.email;
+      document.getElementById("contactHours").textContent = GAME_AURA_CONFIG.weekdayHours;
+      document.getElementById("contactWeekendHours").textContent = GAME_AURA_CONFIG.weekendHours;
+
+      // 2. Mobile Drawer Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 3. Bento Card Mouse-Tracking Spotlight (Desktop)
+      document.querySelectorAll(".bento-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 4. Games Library Filter + Live Search
+      const categoryFiltersEl = document.getElementById("categoryFilters");
+      const gamesGridEl = document.getElementById("gamesGrid");
+      const gameSearchEl = document.getElementById("gameSearch");
+      let activeCategory = "All";
+
+      function renderCategories() {
+        categoryFiltersEl.innerHTML = GAME_AURA_CONFIG.categories
+          .map(
+            (cat) => `
+            <button class="filter-pill ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">
+              ${cat}
+            </button>`
+          )
+          .join("");
+
+        categoryFiltersEl.querySelectorAll(".filter-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.cat;
+            renderCategories();
+            renderGames();
+          });
+        });
+      }
+
+      function renderGames() {
+        const query = gameSearchEl.value.trim().toLowerCase();
+        const filtered = GAME_AURA_CONFIG.games.filter((g) => {
+          const matchesCat = activeCategory === "All" || g.category === activeCategory;
+          const matchesQuery =
+            g.title.toLowerCase().includes(query) ||
+            g.category.toLowerCase().includes(query) ||
+            g.platform.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          gamesGridEl.innerHTML = `<div class="empty-state">No matching titles found. Try another category or search term.</div>`;
+          return;
+        }
+
+        gamesGridEl.innerHTML = filtered
+          .map(
+            (g) => `
+            <div class="game-card">
+              <div class="game-meta">
+                <span class="game-cat">${g.category}</span>
+                <span class="game-platform">${g.platform}</span>
+              </div>
+              <div class="game-title">${g.title}</div>
+              <div class="game-players">${g.players}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      gameSearchEl.addEventListener("input", renderGames);
+      renderCategories();
+      renderGames();
+
+      // 5. Pricing Toggle (Hourly vs Packages)
+      const pricingGridEl = document.getElementById("pricingGrid");
+      const toggleHourly = document.getElementById("toggleHourly");
+      const togglePackages = document.getElementById("togglePackages");
+
+      function renderPricing(mode) {
+        const items = GAME_AURA_CONFIG.pricing[mode];
+        const modeTag = mode === "hourly" ? "Hourly Tier" : "Value Bundle";
+        pricingGridEl.innerHTML = items
+          .map(
+            (item) => `
+            <div class="price-card ${item.featured ? "featured" : ""}">
+              <div class="price-card-header">
+                <span class="price-card-label">${modeTag}</span>
+                ${item.badge ? `<span class="price-badge">${item.badge}</span>` : ""}
+              </div>
+              <h3 class="price-tier">${item.tier}</h3>
+              <div class="price-amount">${item.price}</div>
+              <div class="price-sub">${item.sub}</div>
+              <ul class="price-features">
+                ${item.features
+                  .map(
+                    (f) => `
+                    <li>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span>${f}</span>
+                    </li>`
+                  )
+                  .join("")}
+              </ul>
+              <button class="btn ${item.featured ? "btn-primary" : "btn-secondary"} btn-sm book-slot-btn" data-package="${item.packageLabel}">
+                Book This Slot
+              </button>
+            </div>`
+          )
+          .join("");
+
+        pricingGridEl.querySelectorAll(".book-slot-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pkgSelect = document.getElementById("inputPackage");
+            pkgSelect.value = btn.dataset.package;
+            updatePassPreview();
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      toggleHourly.addEventListener("click", () => {
+        toggleHourly.classList.add("active");
+        togglePackages.classList.remove("active");
+        renderPricing("hourly");
+      });
+
+      togglePackages.addEventListener("click", () => {
+        togglePackages.classList.add("active");
+        toggleHourly.classList.remove("active");
+        renderPricing("packages");
+      });
+
+      renderPricing("hourly");
+
+      // 6. Gallery & Lightbox Modal
+      const galleryGridEl = document.getElementById("galleryGrid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      galleryGridEl.innerHTML = GAME_AURA_CONFIG.gallery
+        .map(
+          (item, idx) => `
+          <div class="gallery-item" data-idx="${idx}" tabindex="0" role="button" aria-label="View ${item.caption}">
+            <img src="${item.src}" alt="${item.caption}" onerror="this.style.display='none'" />
+            <div class="gallery-caption">${item.caption}</div>
+          </div>`
+        )
+        .join("");
+
+      function openLightbox(idx) {
+        const item = GAME_AURA_CONFIG.gallery[idx];
+        lightboxImg.src = item.src;
+        lightboxCaption.textContent = item.caption;
+        lightbox.classList.add("open");
+      }
+
+      galleryGridEl.querySelectorAll(".gallery-item").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(el.dataset.idx));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(el.dataset.idx);
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // 7. Interactive VIP Session Pass & WhatsApp Booking Builder
+      const inputConsole = document.getElementById("inputConsole");
+      const inputPlayers = document.getElementById("inputPlayers");
+      const inputPackage = document.getElementById("inputPackage");
+      const inputDateTime = document.getElementById("inputDateTime");
+      const inputName = document.getElementById("inputName");
+
+      const passConsole = document.getElementById("passConsole");
+      const passPlayers = document.getElementById("passPlayers");
+      const passPackage = document.getElementById("passPackage");
+      const passDateTime = document.getElementById("passDateTime");
+      const passName = document.getElementById("passName");
+
+      function updatePassPreview() {
+        passConsole.textContent = inputConsole.value;
+        passPlayers.textContent = inputPlayers.value;
+        passPackage.textContent = inputPackage.value;
+        passDateTime.textContent = inputDateTime.value.trim() || "Flexible / Walk-in";
+        passName.textContent = inputName.value.trim() || "Guest Player";
+      }
+
+      [inputConsole, inputPlayers, inputPackage, inputDateTime, inputName].forEach((el) => {
+        el.addEventListener("input", updatePassPreview);
+        el.addEventListener("change", updatePassPreview);
+      });
+
+      // Pre-fill Console from Bento Grid "Select for Session" buttons
+      document.querySelectorAll(".select-console-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inputConsole.value = btn.dataset.console;
+          updatePassPreview();
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Launch Pre-filled WhatsApp Enquiry
+      document.getElementById("whatsappBookBtn").addEventListener("click", () => {
+        const msg = [
+          "Hello GAME AURA! I'd like to book a gaming session:",
+          `• Name: ${passName.textContent}`,
+          `• Console: ${passConsole.textContent}`,
+          `• Players: ${passPlayers.textContent}`,
+          `• Package: ${passPackage.textContent}`,
+          `• Preferred Date/Time: ${passDateTime.textContent}`
+        ].join("\n");
+
+        const url = `https://wa.me/${GAME_AURA_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      updatePassPreview();
+
+      // 8. Smooth Scroll-Reveal Observer
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
